@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Galerija Slika</title>
+</head>
+<body>
+<h1>Galerija Slika</h1>
+
+<form method="get" action="/images">
+    <input type="text" name="keyword" placeholder="Pretraga po opisu" th:value="${keyword}" />
+    <button type="submit">Pretraži</button>
+</form>
+
+<form method="post" action="/images" enctype="multipart/form-data">
+    <input type="file" name="file" />
+    <input type="text" name="description" placeholder="Opis" />
+    <button type="submit">Dodaj sliku</button>
+</form>
+
+<div>
+    <ul>
+        <li th:each="image : ${images.content}">
+            <img th:src="@{${image.url}}" alt="Slika" width="100" />
+            <p th:text="${image.description}"></p>
+            <form th:action="@{/images/delete/{id}(id=${image.id})}" method="post">
+                <button type="submit">Obriši</button>
+            </form>
+        </li>
+    </ul>
+</div>
+
+<p>Stranica <span th:text="${images.number + 1}"></span> od <span th:text="${images.totalPages}"></span></p>
+</body>
+</html>
